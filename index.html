@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lecture 2 - Neoclassical Theory of the Firm</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+```
+<script type="text/babel">
+    const { useState, useEffect } = React;
+
+    const NeoclassicalSlides = () => {
+        const [currentSlide, setCurrentSlide] = useState(0);
+        const [visibleItems, setVisibleItems] = useState({});
+        const [showAnswer, setShowAnswer] = useState(false);
+
+        const slides = [
+            {
+                title: "Business Population UK 2025",
+                concept: "UK businesses sharply divided by size. Small firms (0-49 employees) = 99% of businesses, 34% turnover. Large firms (250+) = 0.15% of businesses, 49% turnover, 40% employment.",
+                example: "5.69M UK businesses: 5.64M small (13.1M jobs, £1.88T turnover), 8,335 large (11.2M jobs, £2.7T turnover). Pattern similar in all advanced economies.",
+                question: "Despite being only 0.15% of all firms, large firms control what share of UK employment?",
+                options: ["A) 15% employment share", "B) 25% employment share", "C) 40% employment share", "D) 60% employment share"],
+                correctAnswer: 2,
+                explanation: "Large firms employ 40% of UK workforce despite being just 0.15% of all firms. This extreme concentration shows they're 267x more important per firm than their numbers suggest (40% ÷ 0.15%).",
+                clarify: "Small: 0-49 employees. Medium: 10-249 (0.68%). Large: 250+. Large firms dominate exports, imports, R&D. This division calls for understanding firm growth drivers."
+            },
+            {
+                title: "Division: Small vs Large Firms",
+                concept: "Sharp division in all advanced economies. Large firms dominate employment, turnover, exports, imports, R&D. This calls for understanding drivers of firm growth.",
+                example: "UK: 99% small firms, but 0.15% large firms control half business revenue, 40% workforce. Local coffee shop vs Starbucks - both exist, different scales.",
+                question: "Why does the lecture emphasize large firms' dominance in exports, imports, and R&D?",
+                options: ["A) Shows they're popular brands", "B) Proves they control innovation/trade", "C) Means they pay more taxes", "D) Indicates better marketing skills"],
+                correctAnswer: 1,
+                explanation: "Dominance in exports, imports, R&D means large firms control not just domestic activity but international trade AND innovation - giving them far more power than employment/turnover figures alone suggest. They shape entire economies.",
+                clarify: "This week: neoclassical theory explains size limits. Next week: resource-based/institutionalist view. Both explain why firms grow to certain sizes."
+            },
+            {
+                title: "Neoclassical Theory - Introduction",
+                concept: "Typical approach in mainstream economics. Many firm types (sole traders, partnerships, corporations) face common issues this theory addresses.",
+                example: "Apple (corporation), local plumber (sole trader), law firm (partnership) all ask: How much produce? What costs? What revenue? Maximize profit how?",
+                question: "Why does neoclassical theory focus on common issues rather than differences between firm types?",
+                options: ["A) Legal differences don't exist", "B) Universal economic problems matter more", "C) All firms are actually identical", "D) Theory ignores organizational structure"],
+                correctAnswer: 1,
+                explanation: "Theory focuses on universal economic challenges (costs, revenues, production decisions, profit maximization) because these apply to ALL firms regardless of legal structure. Understanding these fundamentals is more valuable than cataloging organizational differences.",
+                clarify: "Focuses on universal challenges, not legal structure. Assumes firms are rational profit-maximizers making production decisions based on costs/revenues. Dominant framework in economics textbooks."
+            },
+            {
+                title: "Focus Areas of Theory",
+                concept: "Four key areas: (1) Costs of production, (2) Revenues from sales, (3) Quantity of production (determined by costs/revenues interplay), (4) Profit-maximising behaviour.",
+                example: "Bakery considers: Production costs (flour, labor, rent), Revenue per cake, How many cakes daily (too few=missed sales, too many=waste), Sweet spot for highest profit.",
+                question: "Why is quantity determined by 'interplay' between costs and revenues rather than by either alone?",
+                options: ["A) Costs and revenues both vary with quantity", "B) One factor is always more important", "C) Government sets quantity levels for firms", "D) Revenues don't affect production decisions"],
+                correctAnswer: 0,
+                explanation: "Quantity is determined by INTERPLAY because both costs AND revenues change as quantity changes. Producing where MC=MR finds the point where these two forces balance. Using just one would miss the optimization - you need both pulling against each other.",
+                clarify: "Theory analyzes cost/revenue interaction determining profit-maximizing quantity. This quantity determines firm size (by output). Firms don't produce infinitely because costs/revenues interact setting a limit."
+            },
+            {
+                title: "Graphs and Assumptions",
+                concept: "Analysis uses graphs (omitting complex math). Makes simplifications/assumptions seeming unrealistic but serving analytical purposes. Graphical approach unfamiliar but taken step-by-step.",
+                example: "Graph: Quantity horizontal, Costs/Revenue vertical. Plot curves showing changes as quantity increases. Where curves interact = optimal production level. Like using map finding best route.",
+                question: "What is the main justification for using unrealistic assumptions in neoclassical theory?",
+                options: ["A) Realistic models are impossible to create", "B) Simplifications reveal fundamental mechanisms", "C) Economists prefer simple over complex", "D) Real world data is unavailable"],
+                correctAnswer: 1,
+                explanation: "Simplifications serve analytical purposes - they isolate key relationships to reveal fundamental mechanisms. Like physics ignoring air resistance to understand core principles, simplified assumptions expose essential economic forces even if they don't perfectly match messy reality.",
+                clarify: "Justifications (or lack) covered next week critiquing neoclassical approach. For now, learning model on own terms. Like learning game rules before questioning if it's good game."
+            },
+            {
+                title: "Key Principle: Firm Size",
+                concept: "Firm size (measured by quantity produced) determined by interplay of MC (Marginal Cost) and MR (Marginal Revenue), which together set size limit. Firms produce where MR=MC to maximize profit.",
+                example: "Car manufacturer: 'Build one more car?' If MR (additional revenue) > MC (additional cost), yes! Once MC rises above MR, stop. Creates natural limit to cars produced - thus firm size.",
+                question: "What happens to profit if a firm produces beyond the point where MR=MC?",
+                options: ["A) Profit continues increasing at slower rate", "B) Profit stays constant at maximum", "C) Profit decreases because MC exceeds MR", "D) Revenue increases but costs stay same"],
+                correctAnswer: 2,
+                explanation: "Beyond MR=MC, each additional unit COSTS more to make (MC) than it brings in revenue (MR), so each unit REDUCES total profit. This is why firms stop at MR=MC - producing more actively hurts profitability.",
+                clarify: "MC = cost of one more unit. MR = revenue from one more unit. Profit maximized where MR=MC. Beyond this, each extra unit costs more than revenue - firm stops growing."
+            },
+            {
+                title: "Price-Taker vs Price-Maker",
+                concept: "MR=MC principle applies to both price-taker firms (must accept market price) and price-maker firms (set own price like monopolies). Difference is how MR works, but size limit exists in both.",
+                example: "Price-taker: Wheat farmer sells at market price £200/ton - can't charge more. Price-maker: Apple sets iPhone prices (brand power). BUT both face limits - farmer's costs rise, Apple's costs rise.",
+                question: "For a monopoly (price-maker), why does MR fall as quantity increases?",
+                options: ["A) Production becomes less efficient over time", "B) Must lower price to sell additional units", "C) Customers become less willing to buy", "D) Government imposes progressive pricing rules"],
+                correctAnswer: 1,
+                explanation: "Monopolies face downward-sloping demand - to sell MORE units, they must LOWER the price on all units. So each additional unit brings less revenue than the previous one. MR falls not because of costs, but because of demand curve shape.",
+                clarify: "Even monopolies face rising MC. Price-takers: MR constant (market price), MC rises. Price-makers: MR falls, MC rises. Either way, point where MR=MC sets size limit."
+            },
+            {
+                title: "Rising Marginal Costs",
+                concept: "Crucial assumption: MC rises. Initially MC might diminish (economies of scale) but eventually rises. Rising MC creates firm size limit. Without rising MC, firms could grow infinitely.",
+                example: "Restaurant: First 10 meals/day cheap (efficient kitchen). 50 meals/day still good. 200 meals/day need bigger kitchen, overtime staff, rush ingredient deliveries at higher prices - each meal costs MORE. MC rising.",
+                question: "What does the theory predict would happen if marginal costs NEVER rose?",
+                options: ["A) Firms would reach natural size limit anyway", "B) Market competition would increase dramatically", "C) Single firms could grow infinitely large", "D) Profit maximization would become impossible"],
+                correctAnswer: 2,
+                explanation: "If MC never rose (stayed flat or fell), there'd be NO natural size limit from the cost side. Firms would keep growing forever since each unit would be as cheap (or cheaper) than the last. One firm could theoretically supply entire market. Rising MC is ESSENTIAL to limit firm size.",
+                clarify: "Rising MC critical. If MC constant or falling, no natural firm size limit - grow forever. Question: WHY do MC rise? Two explanations: diminishing marginal returns and transaction costs."
+            },
+            {
+                title: "Diminishing Marginal Returns",
+                concept: "Get less additional output from additional factors. Since factors cost same but produce LESS output, causes rising MC. Fundamental economics concept.",
+                example: "Farm 10 acres (fixed). Add 1 worker: +100 tons output. 2nd worker: +80 tons. 10th worker: +20 tons (diminishing returns). Each worker same wage, adds less output, so cost per ton RISES.",
+                question: "The law of diminishing marginal returns requires which key condition to operate?",
+                options: ["A) All workers have different skill levels", "B) At least one factor held constant", "C) Technology must be outdated or old", "D) Firm must be operating inefficiently"],
+                correctAnswer: 1,
+                explanation: "Diminishing returns REQUIRES at least one factor held CONSTANT (like land or capital). When you add more of ONE factor (labor) while others are fixed, crowding/coordination problems emerge. If ALL factors could increase proportionally, you'd just scale up efficiently without diminishing returns.",
+                clarify: "Law: adding more of ONE factor (labor) while keeping others CONSTANT (land/machinery), eventually each additional unit produces less output. Same cost, less output = rising MC."
+            },
+            {
+                title: "Transaction Costs",
+                concept: "If markets efficient, why firms exist? Answer: Markets have transaction costs (discovering prices, negotiating contracts, avoiding risk/renegotiating). Firms minimize costs replacing markets with internal planning.",
+                example: "Car company buying every part through market: negotiate steel daily, contract each component, hire workers per task. Transaction costs enormous! Instead, employ workers, plan production internally.",
+                question: "According to Coase's theory, what determines the boundary between firm and market?",
+                options: ["A) Whichever is cheaper for organizing", "B) Government regulations on firm size", "C) Industry standards and best practices", "D) Random historical accident and tradition"],
+                correctAnswer: 0,
+                explanation: "Coase argued firm boundaries determined by COST comparison: use internal organization (firm) when it's cheaper than market transactions, use market when it's cheaper than internal coordination. Boundary is where these costs equalize - firms grow until internal coordination costs match market transaction costs.",
+                clarify: "Transaction costs: searching partners, negotiating, contracting, monitoring, renegotiating. Coase explained firms exist because internal organization (planning) can be more efficient than repeated market transactions."
+            },
+            {
+                title: "Managerial Diseconomies",
+                concept: "If internal planning efficient, why don't firms grow forever eliminating markets? Answer: Rising planning costs - managerial diseconomies. As firms grow, planning becomes complex, bureaucratic, slow, expensive. Leads to rising MC.",
+                example: "10-person startup: boss talks to all daily, quick decisions, all know what's happening. 10,000-person corp: multiple layers, endless meetings, bureaucracy, communication breakdown, slow decisions. Each employee requires MORE management cost.",
+                question: "How do managerial diseconomies of scale contribute to rising marginal costs?",
+                options: ["A) More employees mean lower wages paid", "B) Coordination costs per unit increase", "C) Technology becomes less effective over time", "D) Markets become more efficient than firms"],
+                correctAnswer: 1,
+                explanation: "As firms grow, COORDINATION cost per unit of output RISES. Need more management layers, communication systems, bureaucracy to coordinate each additional unit. This rising coordination cost contributes directly to rising MC, creating size limit even without diminishing returns in physical production.",
+                clarify: "As firms grow, cost of coordinating/managing each production unit RISES. Different from diminishing marginal returns (factors of production), but same consequence: rising MC limiting firm size."
+            },
+            {
+                title: "Two Paths to Rising MC",
+                concept: "Two explanations for rising MC, both same conclusion: rising MC creates size limit. Path 1: Diminishing marginal returns (adding factors while keeping others constant). Path 2: Managerial diseconomies (internal planning costs rise).",
+                example: "Path 1 - Factory: Adding workers to fixed floor creates crowding, coordination problems - less output per worker. Path 2 - Corp: 100 to 10,000 employees needs massive management infrastructure - HR, legal, layers - raising coordination cost per output unit.",
+                question: "Why are the two explanations for rising MC considered complementary rather than competing?",
+                options: ["A) They occur in different industries only", "B) Both can operate simultaneously reinforcing limits", "C) One is theoretical, other is practical", "D) They cancel each other out exactly"],
+                correctAnswer: 1,
+                explanation: "Both can operate TOGETHER in the same firm! Physical production faces diminishing returns (Path 1) WHILE organizational coordination faces rising costs (Path 2). Both push MC upward simultaneously, REINFORCING the size limit. They're complementary forces from different aspects of firm operation.",
+                clarify: "Two explanations from different traditions, different aspects, but not mutually exclusive. Real firm might experience BOTH diminishing returns (production) AND managerial diseconomies (organizational). Either way: rising MC limiting growth."
+            },
+            {
+                title: "Key Assumptions",
+                concept: "Four assumptions: (1) Diminishing returns/rising MC, (2) Managerial diseconomies, (3) Price-taker firms (though limits exist for price-makers), (4) Profit maximisation sole objective. Do they make sense?",
+                example: "1&2: Costs rise eventually. 3: Firms small vs market, can't influence price (wheat farmer). 4: Always maximize profit above all - no other goals like growth, market share, social responsibility.",
+                question: "Which assumption is most clearly violated by firms like Amazon that operated at losses for years?",
+                options: ["A) Diminishing marginal returns assumption", "B) Managerial diseconomies of scale", "C) Price-taker firms assumption only", "D) Profit maximization as sole goal"],
+                correctAnswer: 3,
+                explanation: "Amazon's years of losses while prioritizing growth directly contradicts the assumption of profit maximization as SOLE objective. Real firms often pursue multiple goals: market share, long-term sustainability, innovation. This violation suggests neoclassical theory may miss important firm behaviors.",
+                clarify: "Assumptions are simplifications. Real firms may have multiple goals beyond profit. Many large firms ARE price-makers, not price-takers. Whether assumptions 'make sense' covered next week critiquing neoclassical approach, presenting alternative theories."
+            },
+            {
+                title: "Limitations and Next Steps",
+                concept: "Theory provides framework understanding firm size limits through MC/MR interaction. However, assumptions (diminishing returns, rising MC, price-takers, profit maximization) may not fully capture reality. Next week questions assumptions, explores alternatives.",
+                example: "Theory explains why local pizza shop doesn't serve entire country (rising costs kill profits). Struggles explaining why Amazon/Google grow so large, why firms prioritize growth over immediate profit, why heavy R&D investment despite short-term profit reduction.",
+                question: "What fundamental limitation does the theory face in explaining firms like Amazon or Google?",
+                options: ["A) These firms don't have any costs", "B) Theory predicts smaller size limits than observed", "C) These firms operate in different countries", "D) They don't use marginal cost analysis"],
+                correctAnswer: 1,
+                explanation: "Theory predicts rising MC should limit firm size much earlier than we observe for giants like Amazon/Google. These firms grow MUCH larger than neoclassical theory suggests possible, indicating the theory misses factors like: economies of scale persisting longer, network effects, alternative objectives beyond short-term profit. These gaps motivate alternative theories.",
+                clarify: "This lecture established neoclassical baseline: MC/MR determine firm size through profit maximization. Next lecture introduces resource-based/institutionalist views challenging assumptions. Both together important for understanding competitive/oligopolistic markets in later lectures."
+            }
+        ];
+
+        useEffect(() => {
+            const timers = [
+                setTimeout(() => setVisibleItems(prev => ({...prev, concept: true})), 500),
+                setTimeout(() => setVisibleItems(prev => ({...prev, example: true})), 1300),
+                setTimeout(() => setVisibleItems(prev => ({...prev, question: true})), 2100),
+                setTimeout(() => setVisibleItems(prev => ({...prev, clarify: true})), 2900)
+            ];
+            return () => timers.forEach(t => clearTimeout(t));
+        }, [currentSlide]);
+
+        const slide = slides[currentSlide];
+
+        return (
+            <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 flex items-center justify-center p-8">
+                <div className="max-w-5xl w-full">
+                    <div className="text-white text-sm mb-4 text-center opacity-60 font-mono">
+                        Slide {currentSlide + 1} / {slides.length}
+                    </div>
+
+                    <div className="bg-white/10 backdrop-blur-xl rounded-3xl shadow-2xl p-10 border border-white/20">
+                        <h1 className="text-4xl font-bold text-white mb-10 text-center bg-gradient-to-r from-purple-200 to-pink-200 bg-clip-text text-transparent">
+                            {slide.title}
+                        </h1>
+
+                        <div className={`mb-6 transition-all duration-700 ${visibleItems.concept ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+                            <div className="bg-blue-500/20 backdrop-blur-sm rounded-2xl p-6 border border-blue-300/30">
+                                <div className="text-blue-200 text-xs font-bold mb-2 uppercase tracking-wider">📘 Concept</div>
+                                <p className="text-white text-lg leading-relaxed">{slide.concept}</p>
+                            </div>
+                        </div>
+
+                        <div className={`mb-6 transition-all duration-700 delay-200 ${visibleItems.example ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+                            <div className="bg-emerald-500/20 backdrop-blur-sm rounded-2xl p-6 border border-emerald-300/30">
+                                <div className="text-emerald-200 text-xs font-bold mb-2 uppercase tracking-wider">💡 Real Example</div>
+                                <p className="text-white text-lg leading-relaxed">{slide.example}</p>
+                            </div>
+                        </div>
+
+                        <div className={`mb-6 transition-all duration-700 delay-500 ${visibleItems.question ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+                            <div className="bg-amber-500/20 backdrop-blur-sm rounded-2xl p-6 border border-amber-300/30">
+                                <div className="text-amber-200 text-xs font-bold mb-3 uppercase tracking-wider">🎯 Test Your Understanding</div>
+                                <p className="text-white text-lg font-semibold mb-4">{slide.question}</p>
+                                
+                                <div className="space-y-2 mb-4">
+                                    {slide.options.map((option, index) => (
+                                        <div 
+                                            key={index}
+                                            className={`p-3 rounded-xl border-2 transition-all ${
+                                                showAnswer && index === slide.correctAnswer
+                                                    ? 'bg-emerald-500/30 border-emerald-400'
+                                                    : 'bg-white/5 border-white/20'
+                                            }`}
+                                        >
+                                            <span className="text-white font-medium">{option}</span>
+                                            {showAnswer && index === slide.correctAnswer && (
+                                                <span className="ml-2 text-emerald-300 font-bold">✓</span>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+
+                                <button
+                                    onClick={() => setShowAnswer(!showAnswer)}
+                                    className="w-full py-3 px-4 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl transition-all hover:scale-105"
+                                >
+                                    {showAnswer ? '🔒 Hide Answer' : '👁️ Show Answer'}
+                                </button>
+
+                                {showAnswer && (
+                                    <div className="mt-4 p-4 bg-emerald-500/20 border border-emerald-300/30 rounded-xl">
+                                        <div className="text-emerald-200 text-xs font-bold mb-2 uppercase">
+                                            ✓ Correct: {slide.options[slide.correctAnswer]}
+                                        </div>
+                                        <p className="text-white text-sm leading-relaxed">{slide.explanation}</p>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
+
+                        <div className={`transition-all duration-700 delay-700 ${visibleItems.clarify ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+                            <div className="bg-purple-500/20 backdrop-blur-sm rounded-2xl p-6 border border-purple-300/30">
+                                <div className="text-purple-200 text-xs font-bold mb-2 uppercase tracking-wider">📖 Plain English</div>
+                                <p className="text-white text-base leading-relaxed">{slide.clarify}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="flex justify-between items-center mt-8">
+                        <button
+                            onClick={() => {
+                                if (currentSlide > 0) {
+                                    setCurrentSlide(currentSlide - 1);
+                                    setVisibleItems({});
+                                    setShowAnswer(false);
+                                }
+                            }}
+                            disabled={currentSlide === 0}
+                            className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${
+                                currentSlide === 0
+                                    ? 'bg-white/10 text-white/30 cursor-not-allowed'
+                                    : 'bg-white/20 text-white hover:bg-white/30 hover:scale-105'
+                            }`}
+                        >
+                            ← Previous
+                        </button>
+
+                        <div className="flex gap-2 overflow-x-auto max-w-md">
+                            {slides.map((_, idx) => (
+                                <button
+                                    key={idx}
+                                    onClick={() => {
+                                        setCurrentSlide(idx);
+                                        setVisibleItems({});
+                                        setShowAnswer(false);
+                                    }}
+                                    className={`h-2 rounded-full transition-all flex-shrink-0 ${
+                                        idx === currentSlide
+                                            ? 'w-8 bg-white'
+                                            : 'w-2 bg-white/30 hover:bg-white/50'
+                                    }`}
+                                />
+                            ))}
+                        </div>
+
+                        <button
+                            onClick={() => {
+                                if (currentSlide < slides.length - 1) {
+                                    setCurrentSlide(currentSlide + 1);
+                                    setVisibleItems({});
+                                    setShowAnswer(false);
+                                }
+                            }}
+                            disabled={currentSlide === slides.length - 1}
+                            className={`flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all ${
+                                currentSlide === slides.length - 1
+                                    ? 'bg-white/10 text-white/30 cursor-not-allowed'
+                                    : 'bg-white/20 text-white hover:bg-white/30 hover:scale-105'
+                            }`}
+                        >
+                            Next →
+                        </button>
+                    </div>
+
+                    <div className="mt-6 bg-white/10 rounded-full h-2 overflow-hidden">
+                        <div 
+                            className="bg-gradient-to-r from-purple-400 to-pink-400 h-full transition-all duration-500"
+                            style={{ width: `${((currentSlide + 1) / slides.length) * 100}%` }}
+                        />
+                    </div>
+                </div>
+            </div>
+        );
+    };
+
+    ReactDOM.render(<NeoclassicalSlides />, document.getElementById('root'));
+</script>
+```
+
+</body>
+</html>
